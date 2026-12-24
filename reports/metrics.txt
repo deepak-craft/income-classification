@@ -1,0 +1,56 @@
+Income Classification - Evaluation Report
+=========================================
+Dataset: adult_cleaned.csv
+Total rows used: 32,537
+Rows dropped for missing target: 0
+Missing feature cells (handled via pipeline imputer): 0
+Number of feature columns: 14
+Numerical features (6): age, fnlwgt, education_num, capital_gain, capital_loss, hours_per_week
+Categorical features (8): workclass, education, marital_status, occupation, relationship, race, sex, native_country
+
+Target Distribution
+-------------------
+<=50K: 24,698 (75.91%)
+>50K:  7,839 (24.09%)
+
+Train/Test Split (stratified, before preprocessing)
+---------------------------------------------------
+Training samples: 26,029
+Test samples:     6,508
+Test size ratio:  0.2
+Random state:     42
+
+Model & Metrics (Positive class: '>50K')
+----------------------------------------
+Model: Logistic Regression (max_iter=1000) inside scikit-learn Pipeline
+Majority-Class Baseline Accuracy: 0.7591
+Accuracy:  0.8579
+Precision: 0.7426
+Recall:    0.6276
+F1-score:  0.6803
+ROC-AUC:   0.9115
+
+Confusion Matrix (rows = True, cols = Predicted)
+------------------------------------------------
+Labels: ['<=50K', '>50K']
+True Negatives  (<=50K predicted <=50K): 4599
+False Positives (<=50K predicted  >50K): 341
+False Negatives ( >50K predicted <=50K): 584
+True Positives  ( >50K predicted  >50K): 984
+
+Detailed Classification Report
+------------------------------
+precision    recall  f1-score   support
+
+       <=50K     0.8873    0.9310    0.9086      4940
+        >50K     0.7426    0.6276    0.6803      1568
+
+    accuracy                         0.8579      6508
+   macro avg     0.8150    0.7793    0.7944      6508
+weighted avg     0.8525    0.8579    0.8536      6508
+
+Disclaimer
+----------
+The UCI Adult Income dataset is from the 1994 US Census and may contain
+historical socioeconomic, gender, and racial bias. Predictions are strictly
+for educational and portfolio demonstration purposes only.
